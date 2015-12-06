@@ -60,6 +60,12 @@ Some metadata would be introduced during the demostration, if you want konw more
 
 * Role Authorization
 
+  Let`s log in as an admin
+  
+  usernmae - admin
+  password - admin
+
+
 ** User, Role & Organizaiton
 After login, click 'User' in left-side menus, see snapshot as follow:
 
@@ -132,35 +138,6 @@ For this demostration, permissions have already assigned to roles and you do not
 
 * Computer management  (Admin)
 
-** Create a new computer
-click 'Computer' in left-side menus.
-
-[[images/admin-computer-list.png]]
-
-Cilck 'New' button and go straight to 'Save' button
-
-[[images/new-computer.png]]
-
-We get two errors and the submit is prevented.
-
-In addtion, if you try to submit the form with a little hack, posting it by a httpclient
- bypass the front-end validation,you would get errors as well! The back-end also validate the request.
-
-Futhermore, any validation is both in front-end and back-end!
-
-Now let`s get all fields filled.
-
-
- [[./images/new-computer-filled.png]]
-
-
-** View the charts
-Click 'Charts' button.
-
-The column with metadata 'chart-label=1' would be show as x-axis.
-The column with metadata 'chart-value=1' would be show as y-axis.
-
- [[./images/coumpter-charts.png]]
 
 ** Export as excel
 
@@ -168,7 +145,7 @@ Click  'Export' button.
 
 The columns with metadata 'exportable=1' would be exported in excel.
 
- [[./images/computers-exported.png]]
+ [[images/computers-exported.png]]
 
 ** Import from excel
 
@@ -179,26 +156,108 @@ Click 'Import' button then click the 'Downlaod the excel template' button.
 The columns with metadata 'importable=1' would be exported in excel.
 
 
-  [[./import-computer-view.png]]
+  [[import-computer-view.png]]
 
 Then you get the template:
 
-  [[./import-computer-template.png]]
+  [[import-computer-template.png]]
 
 *** Fill the excel up
-  [[./import-computer-template-filled.png]] 
+  [[import-computer-template-filled.png]] 
 
 
 *** Upload the template 
-   After you upload the template with data, a new computer is created.
 
+ Upload the template with data.
 
-  [[./import-computer-uploaded.png]]
+    [[import-computer-uploaded.png]]
+
+ After you upload the template with data, a new computer is created.
+
+  [[ images/computer-imported.png]]
+
   
   Absolutely you can add multiple records in excel and upload at once.
 
+** Create a new computer
+
+Click 'Computer' in left-side menus.
+
+[[images/admin-computer-list.png]]
+
+Cilck 'New' button and go straight to 'Save' button
+
+[[images/new-computer.png]]
+
+We get two errors and the submit is prevented.
+
+In addtion, if you try to submit the form with a little hack, posting it by a httpclient
+  bypass the front-end validation,you would get errors as well! The back-end also validate the request.
+
+Futhermore, any validation is both in front-end and back-end!
+
+See the 'Image' field, we have a button  [[./image-btn.png]] , click it you can get a dragable file input.
+ 
+ [[new-computer-img.png]]
+
+An int column with extra metadata 'type-name=image' can have this feature.
+
+ [[images/image-meta.png]]
+
+Now let`s get all fields filled.
+
+ [[images/new-computer-filled.png]]
+
+
+
+
+** View the charts
+Click 'Charts' button.
+
+The column with metadata 'chart-label=1' would be show as x-axis.
+The column with metadata 'chart-value=1' would be show as y-axis.
+
+ [[images/coumpter-charts.png]]
+
+
 
 * Computer management (Manager)
+  
+  Let`s login as an manager 
+
+  username - manager
+  password - manager
+
+** Computer list
+ 
+   Manager only have the CURD permissions, so the 'Import',  'Export', 'Charts' disappeared and 
+only see 2 records in datagrid.
+
+   [[manager-computer-list.png]]
+   
+   As we metioned before, the permission scope of manager is 'org', so manager can only see the data
+created by users in his organizaiton. In this case, they can see data created by user 'staff' and himself/herself.
+He cannot see the data we created as an admin before!
+
+Let`s do a little hack again! We can easily know the APIs the system call from developer tools.
+
+Assume that you already know　'/computers/[id]' is the API to get a specific computer infomation.
+
+Let`s look at the data in DB.
+
+   [[computers-in-db.png]]
+
+Try to get computer whose id is 1 and created by the admin.
+
+   [[images/unauthorized-operation.png]]
+
+The data is procted not only in the font-end but also in the back-end.
+
+Furthermore, all the access control take place both in font-end and back-end.
+
+If you want to know more, see [[permission system in details]].
+
+
 * Computer managerment (User)
 
 * Brand managerment (Admin)
@@ -211,13 +270,13 @@ So far, you do not type any code but  you have already got so many generic featu
 
 Add a new column or change the metadata of column for computer or brand modual 
  
-    see  [[Form in details]] , [[Metadata in details]] & [[Validation in details]]
+    see  [[form in details]] , [[metadata in details]] & [[validation in details]]
 
 Add a new entity by yourself
 
-    see  [[Add new entity]]
+    see  [[add new entity]]
 
 
 Know more about the permission system
 
-    see [[Permission system in details]]
+    see [[permission system in details]]
