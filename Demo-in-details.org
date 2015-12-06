@@ -1,1 +1,86 @@
-This is a demo already embedded in clojure-web project,which will be separated from clojure-web code base in the future.
+#+TITLE:     Deme in details
+#+AUTHOR:    Leon Zhou
+#+EMAIL:     zhouleib1412@gmail.com
+#+DATE:      2015-12-06
+#+DESCRIPTION: 
+#+KEYWORDS: 
+#+LANGUAGE:  en_UK
+#+EXPORT_SELECT_TAGS: export
+#+EXPORT_EXCLUDE_TAGS: noexport
+#+LATEX_CLASS: cn-article
+
+
+
+This is a demo already embedded in clojure-web project,which will be separated from clojure-web common moduals  in the future.
+
+* Login page
+
+[[./images/login.png]]
+
+* Role Authorization
+
+** User, Role & Organizaiton
+After login, click 'User' in left-side menus, see snapshot as follow:
+
+[[./images/user-list.png]]
+
+We have 4 users in the system:
+
++ The user whose username is 'admin' and role is 'Admin' belongs to organizaiton 'Parent'
++ The user whose uesrname is 'manager' and role is 'Manager' belongs to organizaiton 'Child1'
++ The user whose username is 'staff' and role is 'Staff' belongs to organizaiton 'Child1'
++ The user whose username is 'staff2' and role is 'Staff' belongs to organizaiton 'Child2'
+
+The organization hierarchy is as follow:
+
+[[./images/org-list.png]]
+
+In a word, organizaiton 'Child1' and organizaiton 'Child2' are sub organizaitons of organizaiton 'Parent'.
+
+Then go 'Role' in left-side menus, see snapshot as follow
+
+[[./images/role.png]]
+
+Then select any role and  go 'Assign' button to view or change permissions of roles.
+
+The permissions of roles for this demo already have assigned.
+
+** Permissions
+
+***  Permissions of Admin
+
+   Admin has all the permissions,no need snapshots here.
+
+***  Permissions of Manager
+   * Manager can do all CURD functionalities of 'computer' and 'brand' moduals.
+
+   * The operation scopes of 'computer' are all 'org', which means manager can only query, edit and delete data created by users in the same organizaiton as him.
+
+       [[./images/manager-permissons-1.png]]  
+
+   * The operation scopes of 'brand' ars all 'system', which means manager can query, edit and delete data created by any users.
+
+       [[./images/manager-permissons-2.png]]
+
+   * Mangager also have the 'query users' permissions due to the two moduals have  the 'creator' feature, which need to read 'user' modual.
+    
+        [[./images/user-permission-3.png]]
+
+  
+***  Permissions of Staff
+
+
+* Computer management  (Admin)
+Afer login, click 'Computer' in left-side menus.
+
+[[./images/admin-computer-list.png]]
+
+
+
+
+
+
+
+
+* Computer management (Manager)
+* Computer managerment (User)
