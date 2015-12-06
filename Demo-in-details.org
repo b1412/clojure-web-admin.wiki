@@ -13,6 +13,29 @@
 
 This is a demo already embedded in clojure-web project,which will be separated from clojure-web common moduals  in the future.
 
+* Schema description
+
+As we mentioned before,this project is metadata-driven,in the demostration we have two moduals(computer&brand).
+
+The SQL script is as follow:
+
+
+#+BEGIN_SRC mysql
+
+
+#+END_SRC
+
+So far,we can get some metadata via JDBC (e.g. nullable, column-name, type-name, etc.),we call them build-in metadata.
+
+From the clojure-web-admin`s perspective ,there are some other  metadata to use. (e.g. ),we call them extra metadata.
+
+See the extra metadata in snapshot below:
+
+[[images/computer-schema.png]]
+
+We will not introduce more about metadata here,we go straight to demo fist. See  [[Metadata in details]].
+
+
 * Login page
 
 [[images/login.png]]
@@ -37,15 +60,25 @@ The organization hierarchy is as follow:
 
 In a word, organizaiton 'Child1' and organizaiton 'Child2' are sub organizaitons of organizaiton 'Parent'.
 
-Then go 'Role' in left-side menus, see snapshot as follow
+
+
+** Permissions
+
+Click 'Role' in left-side menus, see snapshot as follow
 
 [[images/role.png]]
 
 Then select any role and  go 'Assign' button to view or change permissions of roles.
 
-The permissions of roles for this demo already have assigned.
+[[permissions/role.png]]
 
-** Permissions
+Each permission has its scope
+
+[[permissions2/role.png]]
+
+[[Permission system in details]]
+
+For this demostration, permissions have already assigned to roles and you do not need to konw too much about scope, the minimun knowledge about scope will be intruduced soon as bellow.
 
 ***  Permissions of Admin
 
@@ -56,31 +89,60 @@ The permissions of roles for this demo already have assigned.
 
    * The operation scopes of 'computer' are all 'org', which means manager can only query, edit and delete data created by users in the same organizaiton as him.
 
-       [[images/manager-permissons-1.png]]  
+       [[images/manager-permissions-1.png]]  
 
    * The operation scopes of 'brand' ars all 'system', which means manager can query, edit and delete data created by any users.
 
-       [[images/manager-permissons-2.png]]
+       [[images/manager-permissions-2.png]]
 
-   * Mangager also have the 'query users' permissions due to the two moduals have  the 'creator' feature, which need to read 'user' modual.
+   * Mangager also have the 'query users' permission due to the two moduals have  the 'creator' feature, which need to read 'user' modual.
     
        [[images/user-permission-3.png]]
 
   
 ***  Permissions of Staff
+   
+   * Staff can create, query and edit 'computer' modual in 'user' scope, which means he/she can only operate the data created by himself/herself.
+ 
+       [[images/staff-permissions-1.png]]
+ 
+   * Staff can only query 'brand' modual in 'system' scope, which means he/she can query data created by anyone.
+       [[images/staff-permissions-2.png]]   
+   
+   * Staff also have the 'query users' permission due to the same reason as 'Manager'.
 
 
 * Computer management  (Admin)
-Afer login, click 'Computer' in left-side menus.
+click 'Computer' in left-side menus.
 
 [[images/admin-computer-list.png]]
 
+Cilck 'New' button and go straight to 'Save' button
 
+[[images/new-computer.png]]
 
-
-
-
-
+You will get two errors and 
 
 * Computer management (Manager)
 * Computer managerment (User)
+
+* Brand managerment (Admin)
+* Brand managerment (Manager)
+* Brand managerment (User)
+
+So far, you do not type any code but  you have already got so many generic features for a project!
+
+* Next step
+
+Add a new column or change the metadata of column for computer or brand modual 
+ 
+    see  [[Form in details]] , [[Metadata in details]] & [[Validation in details]]
+
+Add a new entity by yourself
+
+    see  [[Add new entity]]
+
+
+Know more about the permission system
+
+    see [[Permission system in details]]
