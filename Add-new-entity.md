@@ -80,5 +80,5 @@ add the new table to menu
 ```clojure
 (def panels {"computers" computer-panel
 ;;; omit other panels
-            }
+})
 ```

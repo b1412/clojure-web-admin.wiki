@@ -94,11 +94,11 @@ Click 'Role' in left-side menus, see snapshot as follow
 
 Then select any role and  go 'Assign' button to view or change permissions of roles.
 
-[[permissions.png]]
+[[images/permissions.png]]
 
 Each permission has its scope
 
-[[permissions2.png]]
+[[images/permissions2.png]]
 
 If you want to know more, see  [[permission system in details]]
 
@@ -174,7 +174,7 @@ Then you get the template:
 
  After you upload the template with data, a new computer is created.
 
-  [[ images/computer-imported.png]]
+    [[images/computer-imported.png]]
 
   
   Absolutely you can add multiple records in excel and upload at once.
@@ -196,9 +196,9 @@ In addtion, if you try to submit the form with a little hack, posting it by a ht
 
 Futhermore, any validation is both in front-end and back-end!
 
-See the 'Image' field, we have a button  [[./image-btn.png]] , click it you can get a dragable file input.
+See the 'Image' field, we have a button  [[images/image-btn.png]] , click it you can get a dragable file input.
  
- [[new-computer-img.png]]
+ [[images/new-computer-img.png]]
 
 An int column with extra metadata 'type-name=image' can have this feature.
 
@@ -228,12 +228,12 @@ The column with metadata 'chart-value=1' would be show as y-axis.
   username - manager
   password - manager
 
-** Computer list
+** Computer datagrid
  
    Manager only have the CURD permissions, so the 'Import',  'Export', 'Charts' disappeared and 
 only see 2 records in datagrid.
 
-   [[manager-computer-list.png]]
+   [[images/manager-computer-list.png]]
    
    As we metioned before, the permission scope of manager is 'org', so manager can only see the data
 created by users in his organizaiton. In this case, they can see data created by user 'staff' and himself/herself.
@@ -245,7 +245,7 @@ Assume that you already know　'/computers/[id]' is the API to get a specific co
 
 Let`s look at the data in DB.
 
-   [[computers-in-db.png]]
+   [[images/computers-in-db.png]]
 
 Try to get computer whose id is 1 and created by the admin.
 
@@ -258,11 +258,75 @@ Furthermore, all the access control take place both in font-end and back-end.
 If you want to know more, see [[permission system in details]].
 
 
-* Computer managerment (User)
+* Computer managerment (Staff)
+
+  Let`s login as an staff
+
+  username - staff
+  password - staff
+ 
+  Another staff
+
+  username - staff2
+  password - staff
+
+** Computer datagird
+
+　As we mentioned before , staff can only query, create and edit 'computer' modual, so only 'New' and 'Edit'
+buttons shown on the toolbar on the top of datagird. 
+ 
+ The permission scope of computer is 'user', so each staff can only view the data created by himself/herself.
+
+ [[images/staff-computer-list.png]]
+
+
+ [[images/staff2-computer-list.png]]
 
 * Brand managerment (Admin)
+
+** New brand
+
+ In the form, 'File field' is a special field   [[images/file-input.png]] 
+
+ Let`s look at the schema
+ 
+ [[images/file-meta.png]] 
+
+ An int column with extra metadata 'type-name=image' can have this feature.
+ 
+ Click the  [[images/upload.png]]  to show the dragable file input.
+
+ [[images/brand-attachment.png]]
+
+ The  'attachment' type is similar with 'image' type.
+
+The difference between them is 'image' type accept images to show in the field after uploading,while
+the 'attachement' type show a download button after uploading.
+
+ [[images/new-brand-filled.png]]
+
+ After save the brand,go 'computer' modual to create a new computer, the new brand is a candidate in the
+brand field.
+
+ [[images/new-computer-with-new-brand.png]]
+
 * Brand managerment (Manager)
+  
+  In 'computer' modual we already know  partial  data and buttons would show in the datagrid, so no more details here.
+
+  Just see the snapshot:
+ 
+  [[images/manager-brand-list.png]]
+
+
 * Brand managerment (User)
+
+  In 'computer' modual we already know  partial  data and buttons would show in the datagrid, so no more details here.
+
+  Just see the snapshot:
+ 
+  [[images/staff-brand-list.png]]
+
 
 So far, you do not type any code but  you have already got so many generic features for a project!
 
@@ -270,7 +334,7 @@ So far, you do not type any code but  you have already got so many generic featu
 
 Add a new column or change the metadata of column for computer or brand modual 
  
-    see  [[form in details]] , [[metadata in details]] & [[validation in details]]
+    see  [[form in details]], [[metadata in details]] & [[validation in details]] 
 
 Add a new entity by yourself
 
