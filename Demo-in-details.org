@@ -156,21 +156,21 @@ Click 'Import' button then click the 'Downlaod the excel template' button.
 The columns with metadata 'importable=1' would be exported in excel.
 
 
-  [[import-computer-view.png]]
+  [[images/import-computer-view.png]]
 
 Then you get the template:
 
-  [[import-computer-template.png]]
+  [[images/import-computer-template.png]]
 
 *** Fill the excel up
-  [[import-computer-template-filled.png]] 
+  [[images/import-computer-template-filled.png]] 
 
 
 *** Upload the template 
 
  Upload the template with data.
 
-    [[import-computer-uploaded.png]]
+    [[images/import-computer-uploaded.png]]
 
  After you upload the template with data, a new computer is created.
 
@@ -215,9 +215,10 @@ Now let`s get all fields filled.
 Click 'Charts' button.
 
 The column with metadata 'chart-label=1' would be show as x-axis.
+
 The column with metadata 'chart-value=1' would be show as y-axis.
 
- [[images/coumpter-charts.png]]
+ [[images/comupter-charts.png]]
 
 
 
