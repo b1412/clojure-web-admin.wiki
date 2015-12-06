@@ -22,7 +22,7 @@ This is a demo already embedded in clojure-web project,which will be separated f
 ** User, Role & Organizaiton
 After login, click 'User' in left-side menus, see snapshot as follow:
 
-[[./images/user-list.png]]
+[[images/user-list.png]]
 
 We have 4 users in the system:
 
