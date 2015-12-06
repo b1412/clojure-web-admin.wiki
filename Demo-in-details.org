@@ -50,7 +50,8 @@ See the extra metadata in GUI in snapshot below:
 
 [[images/computer-schema.png]]
 
-We will not introduce more about metadata here,we go straight to demo fist. See  [[Metadata in details]].
+We will not introduce more about metadata here,we go straight to demo fist. 
+Some metadata would be introduced during the demostration, if you want konw more, see [[metadata in details]].
 
 
 * Login page
@@ -87,13 +88,13 @@ Click 'Role' in left-side menus, see snapshot as follow
 
 Then select any role and  go 'Assign' button to view or change permissions of roles.
 
-[[permissions/role.png]]
+[[permissions.png]]
 
 Each permission has its scope
 
-[[permissions2/role.png]]
+[[permissions2.png]]
 
-[[Permission system in details]]
+If you want to know more, see  [[permission system in details]]
 
 For this demostration, permissions have already assigned to roles and you do not need to konw too much about scope, the minimun knowledge about scope will be intruduced soon as bellow.
 
@@ -130,6 +131,8 @@ For this demostration, permissions have already assigned to roles and you do not
 
 
 * Computer management  (Admin)
+
+** Create a new computer
 click 'Computer' in left-side menus.
 
 [[images/admin-computer-list.png]]
@@ -144,6 +147,56 @@ In addtion, if you try to submit the form with a little hack, posting it by a ht
  bypass the front-end validation,you would get errors as well! The back-end also validate the request.
 
 Futhermore, any validation is both in front-end and back-end!
+
+Now let`s get all fields filled.
+
+
+ [[./images/new-computer-filled.png]]
+
+
+** View the charts
+Click 'Charts' button.
+
+The column with metadata 'chart-label=1' would be show as x-axis.
+The column with metadata 'chart-value=1' would be show as y-axis.
+
+ [[./images/coumpter-charts.png]]
+
+** Export as excel
+
+Click  'Export' button.
+
+The columns with metadata 'exportable=1' would be exported in excel.
+
+ [[./images/computers-exported.png]]
+
+** Import from excel
+
+*** Download the template
+
+Click 'Import' button then click the 'Downlaod the excel template' button.
+
+The columns with metadata 'importable=1' would be exported in excel.
+
+
+  [[./import-computer-view.png]]
+
+Then you get the template:
+
+  [[./import-computer-template.png]]
+
+*** Fill the excel up
+  [[./import-computer-template-filled.png]] 
+
+
+*** Upload the template 
+   After you upload the template with data, a new computer is created.
+
+
+  [[./import-computer-uploaded.png]]
+  
+  Absolutely you can add multiple records in excel and upload at once.
+
 
 * Computer management (Manager)
 * Computer managerment (User)
