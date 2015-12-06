@@ -15,7 +15,7 @@ This is a demo already embedded in clojure-web project,which will be separated f
 
 * Login page
 
-[[./images/login.png]]
+[[images/login.png]]
 
 * Role Authorization
 
@@ -33,13 +33,13 @@ We have 4 users in the system:
 
 The organization hierarchy is as follow:
 
-[[./images/org-list.png]]
+[[images/org-list.png]]
 
 In a word, organizaiton 'Child1' and organizaiton 'Child2' are sub organizaitons of organizaiton 'Parent'.
 
 Then go 'Role' in left-side menus, see snapshot as follow
 
-[[./images/role.png]]
+[[images/role.png]]
 
 Then select any role and  go 'Assign' button to view or change permissions of roles.
 
@@ -56,15 +56,15 @@ The permissions of roles for this demo already have assigned.
 
    * The operation scopes of 'computer' are all 'org', which means manager can only query, edit and delete data created by users in the same organizaiton as him.
 
-       [[./images/manager-permissons-1.png]]  
+       [[images/manager-permissons-1.png]]  
 
    * The operation scopes of 'brand' ars all 'system', which means manager can query, edit and delete data created by any users.
 
-       [[./images/manager-permissons-2.png]]
+       [[images/manager-permissons-2.png]]
 
    * Mangager also have the 'query users' permissions due to the two moduals have  the 'creator' feature, which need to read 'user' modual.
     
-        [[./images/user-permission-3.png]]
+       [[images/user-permission-3.png]]
 
   
 ***  Permissions of Staff
@@ -73,7 +73,7 @@ The permissions of roles for this demo already have assigned.
 * Computer management  (Admin)
 Afer login, click 'Computer' in left-side menus.
 
-[[./images/admin-computer-list.png]]
+[[images/admin-computer-list.png]]
 
 
 
