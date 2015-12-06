@@ -1,11 +1,10 @@
 Welcome to the clojure-web-admin wiki!
 
-
 1) [[Demo in details]]
-2) [[Metadata in details]]
-3) [[Form in details]]
-4) [[Permission system in details]]
-5) [[Validation in details]]                 
+2) [[Metadata in details]] (Not completed)
+3) [[Form in details]]  (Not completed)
+4) [[Permission system in details]] (Not completed)
+5) [[Validation in details]]  (TODO)               
 6) [[Add new entity]]                 
 
 
