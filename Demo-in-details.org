@@ -44,7 +44,7 @@ CREATE TABLE `brand` (
 
 Now we can get some metadata via JDBC (e.g. nullable, column-name, type-name, etc.),we call them build-in metadata.
 
-See the  key-value pairs separated by '\n' in commnets? They are metadata from the clojure-web-admin`s perspective as well. (e.g. ),we call them extra metadata.
+Do you metion  the  key-value pairs separated by '\n' in commnets? They are metadata from the clojure-web-admin`s perspective as well. (e.g. ),we call them extra metadata.
 
 See the extra metadata in GUI in snapshot below:
 
@@ -98,7 +98,7 @@ Then select any role and  go 'Assign' button to view or change permissions of ro
 
 Each permission has its scope
 
-[[images/permissions2.png]]
+[[images/permissions-2.png]]
 
 If you want to know more, see  [[permission system in details]]
 
@@ -196,13 +196,26 @@ In addtion, if you try to submit the form with a little hack, posting it by a ht
 
 Futhermore, any validation is both in front-end and back-end!
 
-See the 'Image' field, we have a button  [[images/image-btn.png]] , click it you can get a dragable file input.
+Look at  the 'Image' field, we have a button 
+
+ [[images/image-btn.png]]
+
+Click it you can get a draggable file input.
  
  [[images/new-computer-img.png]]
 
 An int column with extra metadata 'type-name=image' can have this feature.
 
  [[images/image-meta.png]]
+
+
+Look at the 'Status' file, we have a dropdown list.
+An int column with extra metadata 'type-name=enum' can have this feature.
+
+ [[images/status-meta]]
+
+
+
 
 Now let`s get all fields filled.
 
@@ -218,7 +231,7 @@ The column with metadata 'chart-label=1' would be show as x-axis.
 
 The column with metadata 'chart-value=1' would be show as y-axis.
 
- [[images/comupter-charts.png]]
+ [[images/computer-charts.png]]
 
 
 
@@ -232,7 +245,7 @@ The column with metadata 'chart-value=1' would be show as y-axis.
 ** Computer datagrid
  
    Manager only have the CURD permissions, so the 'Import',  'Export', 'Charts' disappeared and 
-only see 2 records in datagrid.
+only can get  2 records in datagrid.
 
    [[images/manager-computer-list.png]]
    
@@ -295,7 +308,7 @@ buttons shown on the toolbar on the top of datagird.
 
  An int column with extra metadata 'type-name=image' can have this feature.
  
- Click the  [[images/upload.png]]  to show the dragable file input.
+ Click the  [[images/upload.png]]  to show the draggable file input.
 
  [[images/brand-attachment.png]]
 
