@@ -1,0 +1,39 @@
+
+This project support organization-based data-level authentication.
+
+You should add a column named 'creater_id' to your table, and add 'belongs-to' relationship to 'User'
+entity in you entity definition.
+
+#+BEGIN_SRC clojure
+(defent computer
+  (k/belongs-to user {:fk :creator_id}))
+#+END_SRC
+
+Then you can query the table depend on current logged-in user.
+
+The following operation scope  are supported out of the box:
+
+
++ System -  Operate all the records in the table
+
++ orgs   -  Operate records created by users in his/her organization and all the sub-organizations
+
++ org    -  Operate records created by users in his/her organization
+
++ user   -  Operate records created by himself/herself
+
+
+* Query API
+
+The query API is [[http://sqlkorma.com/docs*select][korma]]  API compatible,  which can suit your basic requirements.
+
+#+BEGIN_SRC clojure
+query-entity([entity params])
+#+END_SRC
+
+
+* Create API
+
+* Update API
+
+* Delete API

@@ -1,15 +1,15 @@
-
-## How to add new entities
 So far adding new entities cause  a bit of pain, be patient, better tool is coming soon!
 
-Follow the steps,you can get a new table with awesome features provided by the project both in font-end & back-end,then you can bulit you own business logic based on them.
+Follow the steps, you can get a new table with awesome features provided by the
+CWA both in font-end & back-end, then you can bulit you own business logic based on them.
 
 * Create a new table in db.
 
 In the showcase,take 'computer' table as an example.
 
 * Design the schema  and add extra schema in comments.
-```mysql
+
+#+BEGIN_SRC mysql
  CREATE TABLE `computer` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(45) NOT NULL COMMENT 'importable=1\nexportable=1\nchart-label=1',
@@ -22,13 +22,13 @@ In the showcase,take 'computer' table as an example.
   `updated_at` datetime DEFAULT NULL COMMENT 'reserved=1',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8
-```
+#+END_SRC
 
 * Declare the entity in entity.clj
 
-```clojure
-(defent computer)
-```
+#+BEGIN_SRC clojure
+  (defent computer)
+#+END_SRC
 
 * insert-res-for-entity
 
@@ -36,26 +36,26 @@ In the showcase,take 'computer' table as an example.
 
 * Create back-end
 
-create a router for the new table
+** create a router for the new table
 
-```clojure
+#+BEGIN_SRC clojure
 (ns clojure-web.routes.computer
   (:require [clojure-web.common.routes-helper :refer [defcrud-routes]]
             [clojure-web.db.entity :refer [computer]]
             [clojure-web.render :as render]))
 
 (defcrud-routes computer-routes computer)
-```
+#+END_SRC
 
-add the new router to handler
+** add the new router to handler
 
-```clojure
+#+BEGIN_SRC clojure
 (defapi app-routes
-  computer-routes
+   computer-routes
 ;; omit other routers
 )))
 
-```
+#+END_SRC
 
 * Create front-end
 

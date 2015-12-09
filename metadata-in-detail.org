@@ -1,5 +1,5 @@
 
-## Usage
+* Usage
 The project provides features based on metadata.Basicly, build-in metadata in database (e.g.,column-name,type-name
 ,nullable,etc.) are already used,you can also add some extra metadata  in comment which the project already provided.(e.g.,searchable,search-op,exportable,etc.).
 
@@ -9,7 +9,7 @@ Create a new table in database,design database schema and add extra metadata inf
 The following types of metadeta  are supported out of the box:
 
 
-### nullable
+#** nullable
 It is a built-in metadata.
 The defaule value of nullable is 1.
 If a column is set to not null. The value of nullable would be 0.
@@ -18,21 +18,21 @@ When the value is 0,it would add a validate rule to avoid null input.
 See more details in Validation
 
 
-### column-name
+** column-name
 It is a build-in metadata.
 The value of column-name would determine the value of label  in a form or search-box.
 
-### column-def
+** column-def
 It is a build-in metadata.
 The value of column-name would give a default value to an input element when create an entity.
 
-### type-name
+** type-name
 It is a build-in metadata.
 The value of column-name would determine how to render the column in a form or search-box.
 
 See mor details in Forms.
 
-### decimal-digits
+** decimal-digits
 It is a build-in metadata.
 The defaule value is 0 and has no effects.
 When set the column-name to 'decimal' and give it precision (e.g. decimal(5.2) ),
@@ -43,11 +43,11 @@ It would give a formatter rule in form input element.
   {:field :numeric :fmt "%.2f"}]
 ```
 
-### searchable
+** searchable
 It is an extra metadata.
 When searchable is set to 1, the column would be a search condition in search-box.
 
-### search-op
+** search-op
 It is an extra metadata.
 Search operation.
 Make most use of korma`s search operations,but recently only support some of them.
@@ -55,36 +55,36 @@ Make most use of korma`s search operations,but recently only support some of the
 Available search operation
 [=, like, and, or, >, <, >=, <=, in, not-in, not, not=, between]
 
-### exportable
+** exportable
 It is an extra metadata.
 When exportable is set to 1,the column would be export in the excel.
 
 
-### lookup-table
+** lookup-table
 It is an extra metadata.
 When column-name is 'select',this metadate should be specified.
 The value represents the logic associative table.
 
-### lookup-label
+** lookup-label
 It is an extra metadata.
 When column-name is 'select',this metadate should be specified.
 The value represents the column in logic associative table which would display in dropdown selections in form.
 
-### reserved
+** reserved
 It is an extra metadata.
 The column can not be insert/update by users.
 
-### hidden-in-grid
+** hidden-in-grid
 It is an extra metadata, not shown in data grid.
 
-### hidden-in-form
+** hidden-in-form
 It is an extra metadata, not shown in New/Edit form.
 
-### truncatable
+** truncatable
 It is an extra metadata, short the original value in DB.
 
-### chart-label
+** chart-label
 It is an extra metadata, specify the x-axis of bar chart
 
-### chart-value
+** chart-value
 It is an extra metadata, specified the y-axis of bar chart

@@ -1,0 +1,23 @@
+Forms in clojure-web-admin(CWA) built on [[https://github.com/reagent-project/reagent-forms][reagent-forms]] tring to make the most of field types in it.
+
+Furthermore, CWA provides some high-level abstract field types.
+
+* Basic types
+
+** decimal
+** password
+** int
+** float
+** double
+** textarea
+** TODO date
+** TODO time
+** TODO datetime
+
+* High-level abstract types
+
+** image
+** attachment
+** enum
+** select
+** TODO lookup

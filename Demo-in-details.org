@@ -212,7 +212,7 @@ An int column with extra metadata 'type-name=image' can have this feature.
 Look at the 'Status' file, we have a dropdown list.
 An int column with extra metadata 'type-name=enum' can have this feature.
 
- [[images/status-meta]]
+ [[images/status-meta.png]]
 
 
 
@@ -220,8 +220,6 @@ An int column with extra metadata 'type-name=enum' can have this feature.
 Now let`s get all fields filled.
 
  [[images/new-computer-filled.png]]
-
-
 
 
 ** View the charts
