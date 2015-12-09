@@ -1,11 +1,11 @@
-So far adding new entities cause  a bit of pain, be patient, better tool is coming soon!
+So far adding new entities cause a bit of pain, be patient, better tool is coming soon!
 
 Follow the steps, you can get a new table with awesome features provided by the
 CWA both in font-end & back-end, then you can bulit you own business logic based on them.
 
 * Create a new table in db.
 
-In the showcase,take 'computer' table as an example.
+Take 'computer' table in demo as an example.
 
 * Design the schema  and add extra schema in comments.
 
@@ -27,12 +27,25 @@ In the showcase,take 'computer' table as an example.
 * Declare the entity in entity.clj
 
 #+BEGIN_SRC clojure
-  (defent computer)
+  (defent computer
+     (k/belongs-to user {:fk :creator_id}))
 #+END_SRC
 
-* insert-res-for-entity
 
-* insert-res-to-role
+* Generate permission resources in DB
+
+ #+BEGIN_SRC clojure
+   insert-res-for-entity
+ #+END_SRC
+
+
+
+* Assign resources to Admin role
+ 
+ #+BEGIN_SRC clojure
+   insert-res-to-role
+ #+END_SRC
+
 
 * Create back-end
 
